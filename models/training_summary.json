@@ -1,0 +1,27 @@
+{
+  "completed_in_seconds": 5.46,
+  "using_synthetic_fallback_data": true,
+  "air_best_model": "XGBoost Regressor",
+  "air_best_metrics": {
+    "model": "XGBoost Regressor",
+    "rmse": 7.995,
+    "mae": 6.064,
+    "r2": 0.9575
+  },
+  "water_best_model": "XGBoost Classifier",
+  "water_best_metrics": {
+    "model": "XGBoost Classifier",
+    "accuracy": 0.6402,
+    "precision": 0.518,
+    "recall": 0.6397,
+    "f1": 0.5725,
+    "roc_auc": 0.7158
+  },
+  "cluster_best_k": 5,
+  "cluster_best_metrics": {
+    "k": 5,
+    "silhouette_score": 0.1732,
+    "davies_bouldin_index": 1.4274,
+    "inertia": 7822.0
+  }
+}

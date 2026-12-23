@@ -1,0 +1,1553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project Samrakshana — Environmental Risk Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #05110b;
+      --bg-elev: #0a1b12;
+      --card: rgba(11, 28, 19, 0.78);
+      --card-solid: #0b1c13;
+      --card-hover: rgba(16, 40, 27, 0.9);
+      --border: rgba(52, 211, 153, 0.16);
+      --border-strong: rgba(52, 211, 153, 0.36);
+      --text: #ecfdf5;
+      --muted: #94b2a2;
+      --dim: #648272;
+      --emerald: #22c55e;
+      --emerald-bright: #4ade80;
+      --cyan: #22d3ee;
+      --amber: #fbbf24;
+      --orange: #fb923c;
+      --red: #f87171;
+      --radius: 18px;
+      --radius-sm: 12px;
+      --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+      --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(60% 42% at 22% 0%, rgba(16, 185, 129, 0.24) 0%, rgba(16, 185, 129, 0.04) 55%, transparent 100%),
+        radial-gradient(48% 36% at 86% 6%, rgba(6, 182, 212, 0.18) 0%, transparent 72%),
+        radial-gradient(50% 40% at 50% 45%, rgba(16, 185, 129, 0.06) 0%, transparent 75%);
+    }
+
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+    /* Sticky glass navbar */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(5, 17, 11, 0.72);
+      border-bottom: 1px solid rgba(52, 211, 153, 0.12);
+    }
+    .nav-inner {
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.08rem;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .brand span { color: var(--emerald-bright); }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: color 0.18s ease;
+    }
+    .nav-links a:hover { color: var(--emerald-bright); }
+
+    /* Hero */
+    .hero {
+      padding: 68px 0 44px;
+      text-align: center;
+    }
+    .pill-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(52, 211, 153, 0.28);
+      background: rgba(16, 185, 129, 0.08);
+      color: #a7f3d0;
+      font-size: 0.82rem;
+      font-weight: 500;
+      margin-bottom: 26px;
+    }
+    .pulse-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--emerald-bright);
+      box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.7);
+      animation: pulse 2.2s infinite;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.65); }
+      70% { box-shadow: 0 0 0 8px rgba(74, 222, 128, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0); }
+    }
+
+    h1.hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 5.6vw, 4.35rem);
+      font-weight: 800;
+      line-height: 1.06;
+      letter-spacing: -0.035em;
+      max-width: 920px;
+      margin: 0 auto 20px;
+    }
+    .grad-text {
+      background: linear-gradient(95deg, #4ade80 0%, #2dd4bf 52%, #38bdf8 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero-sub {
+      color: var(--muted);
+      font-size: 1.08rem;
+      max-width: 680px;
+      margin: 0 auto 30px;
+    }
+    .hero-sub strong { color: var(--text); font-weight: 600; }
+
+    .cta-row {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 52px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 24px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.94rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      text-decoration: none;
+      transition: transform 0.16s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: linear-gradient(135deg, #22c55e, #10b981);
+      color: #03150b;
+      box-shadow: 0 8px 28px rgba(34, 197, 94, 0.28);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 34px rgba(34, 197, 94, 0.42);
+    }
+    .btn-ghost {
+      background: rgba(16, 40, 27, 0.55);
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .btn-ghost:hover {
+      background: rgba(20, 52, 35, 0.85);
+      border-color: var(--border-strong);
+    }
+    .btn-sm { padding: 8px 14px; font-size: 0.82rem; border-radius: 999px; }
+
+    /* Hero KPI grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      text-align: left;
+    }
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 22px 20px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .kpi-card:hover { transform: translateY(-3px); border-color: var(--border-strong); }
+    .kpi-val {
+      font-family: var(--font-display);
+      font-size: 2.15rem;
+      font-weight: 800;
+      color: var(--emerald-bright);
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      margin-bottom: 8px;
+    }
+    .kpi-desc { font-size: 0.84rem; color: var(--muted); line-height: 1.45; }
+    .kpi-desc strong { color: var(--text); }
+
+    /* Section framing */
+    section { padding: 72px 0 18px; }
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--emerald-bright);
+      margin-bottom: 10px;
+    }
+    h2.sec-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.85rem, 3.2vw, 2.55rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      margin-bottom: 12px;
+    }
+    .sec-sub {
+      color: var(--muted);
+      font-size: 0.98rem;
+      max-width: 720px;
+      margin-bottom: 28px;
+    }
+
+    /* Glass panel */
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      backdrop-filter: blur(10px);
+    }
+
+    /* Calculator toolbar */
+    .calc-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .mode-switch {
+      display: inline-flex;
+      background: rgba(5, 17, 11, 0.8);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px;
+      gap: 4px;
+    }
+    .mode-btn {
+      padding: 7px 16px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .mode-btn.active {
+      background: linear-gradient(135deg, #22c55e, #10b981);
+      color: #03150b;
+    }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    /* Preset pills */
+    .preset-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+    .preset-pill {
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: rgba(16, 40, 27, 0.72);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .preset-pill:hover, .preset-pill.active {
+      border-color: var(--emerald-bright);
+      background: rgba(34, 197, 94, 0.16);
+      color: #d1fae5;
+    }
+
+    /* Sliders & controls */
+    .control-group { margin-bottom: 20px; }
+    .control-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+    }
+    .control-head .val {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      color: var(--emerald-bright);
+      font-size: 0.9rem;
+    }
+    input[type="range"] {
+      -webkit-appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(148, 178, 162, 0.22);
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--emerald-bright);
+      box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.2);
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.12); }
+
+    select, input[type="number"] {
+      width: 100%;
+      background: #07160e;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-family: var(--font-body);
+      font-size: 0.88rem;
+      outline: none;
+    }
+    select:focus, input[type="number"]:focus { border-color: var(--emerald-bright); }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 0;
+      font-size: 0.88rem;
+      color: var(--text);
+      cursor: pointer;
+      user-select: none;
+    }
+    .check-row input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--emerald);
+      cursor: pointer;
+    }
+
+    /* Raw ML sensor inputs */
+    .ml-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .ml-field label {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .ml-field input { padding: 7px 10px; font-size: 0.82rem; font-family: var(--font-mono); }
+
+    /* Replay bar */
+    .replay-strip {
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      background: rgba(8, 28, 30, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .replay-info { font-size: 0.82rem; color: #bae6fd; }
+    .replay-info strong { color: var(--text); font-family: var(--font-mono); }
+
+    /* Ring Gauge */
+    .ring-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding-bottom: 18px;
+      border-bottom: 1px solid rgba(52, 211, 153, 0.12);
+    }
+    .ring-svg { width: 196px; height: 196px; }
+    .ring-score {
+      font-family: var(--font-display);
+      font-size: 2.9rem;
+      font-weight: 800;
+      fill: var(--text);
+    }
+    .ring-sub { font-size: 0.74rem; fill: var(--muted); }
+    .risk-badge-title {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 800;
+      margin-top: 6px;
+    }
+    .meta-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 10px;
+    }
+    .meta-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      border: 1px solid var(--border);
+      background: rgba(5, 17, 11, 0.65);
+      color: var(--muted);
+    }
+
+    /* Evidence list */
+    .ev-header {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--emerald-bright);
+      margin: 16px 0 10px;
+    }
+    .ev-list { list-style: none; display: grid; gap: 9px; }
+    .ev-item {
+      display: grid;
+      grid-template-columns: 10px 1fr auto;
+      gap: 10px;
+      align-items: start;
+      font-size: 0.85rem;
+      color: #d6ece0;
+      background: rgba(5, 17, 11, 0.45);
+      border: 1px solid rgba(52, 211, 153, 0.1);
+      padding: 9px 12px;
+      border-radius: 10px;
+    }
+    .ev-dot { width: 8px; height: 8px; border-radius: 50%; margin-top: 6px; }
+    .ev-pts { font-family: var(--font-mono); font-size: 0.76rem; color: var(--muted); white-space: nowrap; }
+
+    /* Counterfactual box */
+    .cf-box {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(52, 211, 153, 0.24);
+      background: rgba(16, 185, 129, 0.08);
+      font-size: 0.82rem;
+    }
+    .cf-title { font-weight: 700; color: var(--emerald-bright); margin-bottom: 6px; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; }
+    .cf-item { display: flex; justify-content: space-between; gap: 8px; color: #d1fae5; padding: 3px 0; }
+    .cf-drop { font-family: var(--font-mono); color: var(--emerald-bright); font-weight: 600; white-space: nowrap; }
+
+    .warn-box {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      background: rgba(251, 191, 36, 0.08);
+      color: #fde68a;
+      font-size: 0.8rem;
+    }
+
+    /* 4 Component cards */
+    .comp-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .comp-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .comp-card:hover { transform: translateY(-4px); border-color: var(--border-strong); }
+    .comp-icon {
+      width: 40px; height: 40px;
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.24);
+      margin-bottom: 14px;
+      font-size: 1.25rem;
+    }
+    .member-tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: #4ade80;
+      color: #03150b;
+      margin-bottom: 12px;
+    }
+    .comp-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      line-height: 1.25;
+    }
+    .comp-card p { font-size: 0.84rem; color: var(--muted); margin-bottom: 18px; }
+    .comp-stat {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--emerald-bright);
+      padding-top: 12px;
+      border-top: 1px solid rgba(52, 211, 153, 0.12);
+    }
+
+    /* Charts grid */
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+    .chart-title {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .chart-sub { font-size: 0.8rem; color: var(--muted); margin-bottom: 14px; }
+    .chart-svg { width: 100%; height: 240px; display: block; }
+
+    /* Cluster section */
+    .cluster-layout {
+      display: grid;
+      grid-template-columns: 1.48fr 1fr;
+      gap: 20px;
+    }
+    .pca-wrap { position: relative; }
+    canvas#pcaCanvas {
+      width: 100%;
+      height: 360px;
+      border-radius: 12px;
+      background: rgba(5, 17, 11, 0.55);
+      border: 1px solid rgba(52, 211, 153, 0.12);
+      display: block;
+      cursor: crosshair;
+    }
+    .tooltip {
+      position: absolute;
+      pointer-events: none;
+      background: rgba(5, 17, 11, 0.95);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 8px 11px;
+      font-size: 0.76rem;
+      color: var(--text);
+      font-family: var(--font-mono);
+      display: none;
+      z-index: 20;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .profile-list { display: grid; gap: 10px; margin-top: 12px; }
+    .profile-row {
+      padding: 10px 12px;
+      border-radius: 11px;
+      border: 1px solid rgba(52, 211, 153, 0.14);
+      background: rgba(5, 17, 11, 0.45);
+      font-size: 0.82rem;
+    }
+    .profile-row.active-cluster {
+      border-color: #facc15;
+      background: rgba(250, 204, 21, 0.08);
+    }
+    .profile-top { display: flex; justify-content: space-between; font-weight: 700; margin-bottom: 4px; }
+    .profile-meta { color: var(--muted); font-size: 0.76rem; font-family: var(--font-mono); }
+
+    /* How it works pipeline */
+    .flow-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .flow-step {
+      position: relative;
+      padding: 20px;
+      border-radius: var(--radius);
+      background: var(--card);
+      border: 1px solid var(--border);
+    }
+    .flow-num {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--emerald-bright);
+      margin-bottom: 6px;
+    }
+    .flow-step h4 { font-family: var(--font-display); font-size: 0.98rem; margin-bottom: 6px; }
+    .flow-step p { font-size: 0.81rem; color: var(--muted); }
+
+    .weight-bar {
+      display: flex;
+      height: 16px;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 12px 0 10px;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .weight-legend {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .wl-dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; }
+
+    /* Limitations */
+    .lim-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    .lim-card h4 { font-family: var(--font-display); font-size: 0.98rem; margin-bottom: 8px; color: #d1fae5; }
+    .lim-card p { font-size: 0.84rem; color: var(--muted); }
+    .code-inline {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      background: rgba(5, 17, 11, 0.7);
+      border: 1px solid var(--border);
+      padding: 2px 6px;
+      border-radius: 6px;
+      color: #6ee7b7;
+    }
+
+    footer {
+      margin-top: 64px;
+      padding: 28px 0 42px;
+      border-top: 1px solid rgba(52, 211, 153, 0.12);
+      color: var(--dim);
+      font-size: 0.82rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    @media (max-width: 980px) {
+      .kpi-grid, .comp-grid, .flow-row { grid-template-columns: repeat(2, 1fr); }
+      .calc-grid, .charts-grid, .cluster-layout, .lim-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .kpi-grid, .comp-grid, .flow-row, .ml-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 3C7.5 3 4 6.6 4 11.2c0 3.7 2.4 7.1 8 9.8 5.6-2.7 8-6.1 8-9.8C20 6.6 16.5 3 12 3z" fill="rgba(34,197,94,0.18)" stroke="#4ade80" stroke-width="1.8"/>
+          <path d="M12 16V8M12 11c1.8-1.6 3.5-1.8 4.2-1.8M12 13c-1.8-1.4-3.3-1.6-4.2-1.6" stroke="#4ade80" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        Project <span>Samrakshana</span>
+      </a>
+      <div class="nav-links">
+        <a href="#calculator">Live Risk Calculator</a>
+        <a href="#components">Components</a>
+        <a href="#results">Results</a>
+        <a href="#clusters">Clusters</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#limitations">Limitations</a>
+        <a href="/presentation" style="color:var(--emerald-bright);font-weight:600;">Slides ↗</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- HERO -->
+    <header class="hero">
+      <div class="pill-eyebrow">
+        <span class="pulse-dot"></span>
+        <span id="dataBadge">Environmental Protection &amp; Community Well-being</span>
+      </div>
+      <h1 class="hero-title">
+        One city. Three ML models.<br />
+        <span class="grad-text">One explainable risk score.</span>
+      </h1>
+      <p class="hero-sub">
+        Samrakshana fuses <strong>air-pollution prediction</strong>, <strong>water-quality screening with anomaly detection</strong>, and <strong>environmental pattern clustering</strong> into a single community risk summary that shows its evidence — so decision-makers know what is risky, why, and what to investigate first.
+      </p>
+      <div class="cta-row">
+        <a href="#calculator" class="btn btn-primary">▶ Try the live risk calculator</a>
+        <a href="#results" class="btn btn-ghost">See the results</a>
+      </div>
+      <div class="kpi-grid" id="heroKpis">
+        <div class="kpi-card"><div class="kpi-val">—</div><div class="kpi-desc">Loading air model R²…</div></div>
+        <div class="kpi-card"><div class="kpi-val">—</div><div class="kpi-desc">Loading water classifier…</div></div>
+        <div class="kpi-card"><div class="kpi-val">—</div><div class="kpi-desc">Loading clusters…</div></div>
+        <div class="kpi-card"><div class="kpi-val">4</div><div class="kpi-desc">Independent components unified into one transparent 0–100 score</div></div>
+      </div>
+    </header>
+
+    <!-- INTERACTIVE RISK CALCULATOR -->
+    <section id="calculator">
+      <div class="eyebrow">Member 4 · Live Interactive Engine</div>
+      <h2 class="sec-title">Community Risk Calculator</h2>
+      <p class="sec-sub">
+        Powered by the exact Python rule engine — Air 40 pts, Water Classifier 24 pts, Anomaly Detection 16 pts, Cluster 20 pts. Move sliders, replay a 24-hour city cycle, toggle sensors offline, or switch to <strong>Live ML Inference</strong> to run the trained XGBoost + Isolation Forest + KMeans artifacts directly.
+      </p>
+
+      <div class="calc-toolbar">
+        <div class="mode-switch" role="tablist" aria-label="Calculator mode">
+          <button class="mode-btn active" id="modeQuick" type="button">Quick Simulator</button>
+          <button class="mode-btn" id="modeLive" type="button">Live ML Pipeline (.joblib)</button>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn btn-ghost btn-sm" id="btnReplay" type="button">▶ Play 24h city replay</button>
+          <button class="btn btn-ghost btn-sm" id="btnExport" type="button">↓ Export incident brief</button>
+        </div>
+      </div>
+
+      <div class="calc-grid">
+        <!-- LEFT PANEL -->
+        <div class="panel">
+          <div class="preset-row" id="presetRow">
+            <button class="preset-pill active" data-preset="clean" type="button">Clean day</button>
+            <button class="preset-pill" data-preset="smog" type="button">High smog event</button>
+            <button class="preset-pill" data-preset="water" type="button">Water alert</button>
+            <button class="preset-pill" data-preset="missing" type="button">Missing sensor data</button>
+          </div>
+
+          <!-- Quick mode controls -->
+          <div id="quickControls">
+            <div class="control-group">
+              <div class="control-head">
+                <label for="sliderNo2">Predicted NO₂ concentration</label>
+                <span class="val" id="valNo2">30 µg/m³</span>
+              </div>
+              <input id="sliderNo2" type="range" min="0" max="280" step="1" value="30" />
+            </div>
+
+            <div class="control-group">
+              <div class="control-head">
+                <label for="sliderWater">Probability water is potable</label>
+                <span class="val" id="valWater">78%</span>
+              </div>
+              <input id="sliderWater" type="range" min="0" max="100" step="1" value="78" />
+            </div>
+
+            <div class="control-group">
+              <div class="control-head">
+                <label for="selCluster">Environmental pattern (cluster)</label>
+              </div>
+              <select id="selCluster">
+                <option value="Low Risk">Low Risk (baseline air &amp; water)</option>
+                <option value="Moderate Risk">Moderate Risk (elevated NO₂/CO air)</option>
+                <option value="Elevated Risk">Elevated Risk (alkaline / DBP water)</option>
+                <option value="High Risk">High Risk (acidic / turbid / solids spike)</option>
+              </select>
+            </div>
+
+            <label class="check-row"><input type="checkbox" id="chkAnomaly" /> Water sample flagged anomalous (Isolation Forest)</label>
+            <label class="check-row"><input type="checkbox" id="chkWaterOff" /> Simulate water component unavailable</label>
+            <label class="check-row"><input type="checkbox" id="chkAirOff" /> Simulate air component unavailable</label>
+            <label class="check-row"><input type="checkbox" id="chkClusterOff" /> Simulate clustering unavailable</label>
+          </div>
+
+          <!-- Live ML mode controls -->
+          <div id="liveControls" style="display:none;">
+            <div class="ml-grid" id="mlAirInputs"></div>
+            <div class="ml-grid" id="mlWaterInputs"></div>
+            <div style="display:flex; gap:12px; flex-wrap:wrap; margin:8px 0 12px;">
+              <label class="check-row"><input type="checkbox" id="liveAirOn" checked /> Air online</label>
+              <label class="check-row"><input type="checkbox" id="liveWaterOn" checked /> Water online</label>
+            </div>
+            <button class="btn btn-primary" id="btnRunMl" type="button" style="width:100%; justify-content:center;">
+              Run XGBoost + Isolation Forest + KMeans
+            </button>
+          </div>
+
+          <div class="replay-strip">
+            <div class="replay-info" id="replayStatus">
+              24-hour replay idle · Step through rush-hour smog &amp; runoff spikes.
+            </div>
+            <span class="meta-pill" id="replayHour">00:00</span>
+          </div>
+        </div>
+
+        <!-- RIGHT PANEL -->
+        <div class="panel">
+          <div class="ring-wrap">
+            <svg class="ring-svg" viewBox="0 0 200 200" role="img" aria-label="Community risk score gauge">
+              <circle cx="100" cy="100" r="80" fill="none" stroke="rgba(148,178,162,0.16)" stroke-width="16"></circle>
+              <circle id="ringArc" cx="100" cy="100" r="80" fill="none" stroke="#22c55e" stroke-width="16"
+                      stroke-linecap="round" transform="rotate(-90 100 100)"
+                      stroke-dasharray="502.65" stroke-dashoffset="502.65"
+                      style="transition: stroke-dashoffset 0.55s cubic-bezier(.22,1,.36,1), stroke 0.35s ease;"></circle>
+              <text id="ringScore" x="100" y="102" text-anchor="middle" class="ring-score">0</text>
+              <text x="100" y="124" text-anchor="middle" class="ring-sub">/ 100 risk score</text>
+            </svg>
+            <div id="riskLabel" class="risk-badge-title" style="color:#4ade80;">Low risk</div>
+            <div id="riskActionLead" style="font-size:0.85rem; color:var(--muted); max-width:340px; margin-top:4px;">
+              Routine monitoring. No immediate action indicated by this screening.
+            </div>
+            <div class="meta-pills">
+              <span class="meta-pill" id="pillConf">Confidence: High</span>
+              <span class="meta-pill" id="pillCov">Coverage: 3 / 3</span>
+              <span class="meta-pill" id="pillPts">0 / 100 pts</span>
+            </div>
+          </div>
+
+          <div id="warnContainer"></div>
+
+          <div class="ev-header">Evidence that triggered this summary</div>
+          <ul class="ev-list" id="evidenceList"></ul>
+
+          <div class="cf-box" id="cfBox" style="display:none;">
+            <div class="cf-title">Fastest ways to reduce risk (Counterfactuals)</div>
+            <div id="cfList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 COMPONENTS -->
+    <section id="components">
+      <div class="eyebrow">The Team Challenge</div>
+      <h2 class="sec-title">Four components, one platform</h2>
+      <div class="comp-grid" id="compGrid">
+        <div class="comp-card">
+          <div>
+            <div class="comp-icon">🌫️</div>
+            <span class="member-tag">MEMBER 1</span>
+            <h3>Air Pollution Prediction</h3>
+            <p>Regression of NO₂(GT) from 5 low-cost metal-oxide sensors, meteorology, and time features. Reference analyzers excluded to prevent leakage; chronological 80/20 split.</p>
+          </div>
+          <div class="comp-stat" id="statAir">Loading…</div>
+        </div>
+        <div class="comp-card">
+          <div>
+            <div class="comp-icon">💧</div>
+            <span class="member-tag">MEMBER 2</span>
+            <h3>Water Quality + Anomaly Detection</h3>
+            <p>Potability classifier selected from 4 models using median imputation pipelines, paired with unsupervised Isolation Forest to catch chemical spikes independently of noisy labels.</p>
+          </div>
+          <div class="comp-stat" id="statWater">Loading…</div>
+        </div>
+        <div class="comp-card">
+          <div>
+            <div class="comp-icon">🧩</div>
+            <span class="member-tag">MEMBER 3</span>
+            <h3>Environmental Pattern Clustering</h3>
+            <p>K-Means over 11 standardized air &amp; water indicators with silhouette optimization (k = 2..6), 2D PCA projection, and transparent z-score risk severity ranking.</p>
+          </div>
+          <div class="comp-stat" id="statCluster">Loading…</div>
+        </div>
+        <div class="comp-card">
+          <div>
+            <div class="comp-icon">🛡️</div>
+            <span class="member-tag">MEMBER 4</span>
+            <h3>Integrated Risk Application</h3>
+            <p>Interactive web dashboard + transparent rule engine with safety floors, counterfactual sensitivity analysis, 24h replay, and graceful missing-component normalization.</p>
+          </div>
+          <div class="comp-stat">0–100 score · evidence · incident brief</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODEL RESULTS -->
+    <section id="results">
+      <div class="eyebrow">Verified Evaluation Reports</div>
+      <h2 class="sec-title">Model performance at a glance</h2>
+      <p class="sec-sub">Every chart below is rendered directly from the saved JSON evaluation reports produced by <span class="code-inline">train_all.py</span>.</p>
+      <div class="charts-grid">
+        <div class="panel">
+          <div class="chart-title">Actual vs Predicted NO₂ (Holdout Timeline)</div>
+          <div class="chart-sub" id="subAirTs">Chronological 20% test split</div>
+          <svg id="chartAirTs" class="chart-svg" viewBox="0 0 520 230"></svg>
+        </div>
+        <div class="panel">
+          <div class="chart-title">Air Regression Model Comparison</div>
+          <div class="chart-sub">RMSE (µg/m³) &amp; MAE — lower is better</div>
+          <svg id="chartAirBars" class="chart-svg" viewBox="0 0 520 230"></svg>
+        </div>
+        <div class="panel">
+          <div class="chart-title">Water Potability ROC Curves</div>
+          <div class="chart-sub">Discriminative power under realistic label noise</div>
+          <svg id="chartRoc" class="chart-svg" viewBox="0 0 520 230"></svg>
+        </div>
+        <div class="panel">
+          <div class="chart-title">Isolation Forest Normality Distribution</div>
+          <div class="chart-sub">Label-free anomaly detection (negative score = flagged anomaly)</div>
+          <svg id="chartAnom" class="chart-svg" viewBox="0 0 520 230"></svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLUSTERS -->
+    <section id="clusters">
+      <div class="eyebrow">Unsupervised Risk Discovery</div>
+      <h2 class="sec-title">Environmental risk clusters (2D PCA)</h2>
+      <p class="sec-sub">Hover any observation to inspect NO₂, pH deviation, and turbidity. In Live ML mode, a glowing gold star shows exactly where your sample lands.</p>
+      <div class="cluster-layout">
+        <div class="panel pca-wrap">
+          <div class="chart-title">PCA Risk Landscape</div>
+          <div class="chart-sub" id="subPcaVar">Loading variance explained…</div>
+          <canvas id="pcaCanvas" width="760" height="400"></canvas>
+          <div id="pcaTooltip" class="tooltip"></div>
+        </div>
+        <div class="panel">
+          <div class="chart-title">Cluster Profiles</div>
+          <div class="chart-sub">Ranked by weighted z-score severity formula</div>
+          <div class="profile-list" id="profileList"></div>
+          <div style="margin-top:16px;">
+            <div class="chart-title" style="font-size:0.88rem;">Silhouette Score (k = 2..6)</div>
+            <svg id="chartSil" class="chart-svg" style="height:130px;" viewBox="0 0 400 130"></svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section id="how-it-works">
+      <div class="eyebrow">Transparent Architecture</div>
+      <h2 class="sec-title">How the score is built</h2>
+      <div class="flow-row">
+        <div class="flow-step"><div class="flow-num">STEP 01</div><h4>Ingest &amp; Clean</h4><p>UCI semicolon/comma-decimal air CSV (-200 sentinels) and Kaggle water CSV (NaN median-imputed inside pipelines).</p></div>
+        <div class="flow-step"><div class="flow-num">STEP 02</div><h4>3 ML Pipelines</h4><p>XGBoost predicts NO₂, XGBoost + Isolation Forest screen water, and KMeans discovers multi-domain risk clusters.</p></div>
+        <div class="flow-step"><div class="flow-num">STEP 03</div><h4>Rule Fusion</h4><p>Fixed, inspectable point thresholds add up cleanly; missing sensors renormalize weights rather than faking "safe".</p></div>
+        <div class="flow-step"><div class="flow-num">STEP 04</div><h4>Action &amp; Brief</h4><p>Safety overrides enforce minimum High risk for severe air or anomalous low-potability water; exportable advisory brief.</p></div>
+      </div>
+      <div class="panel">
+        <div class="chart-title">Transparent Weight Budget (100 Total Points)</div>
+        <div class="weight-bar">
+          <div style="width:40%; background:#22c55e;"></div>
+          <div style="width:24%; background:#0ea5e9;"></div>
+          <div style="width:16%; background:#f97316;"></div>
+          <div style="width:20%; background:#a78bfa;"></div>
+        </div>
+        <div class="weight-legend">
+          <span><span class="wl-dot" style="background:#22c55e;"></span>Air NO₂ Prediction (40 pts)</span>
+          <span><span class="wl-dot" style="background:#0ea5e9;"></span>Water Potability Classifier (24 pts)</span>
+          <span><span class="wl-dot" style="background:#f97316;"></span>Isolation Forest Anomaly (16 pts)</span>
+          <span><span class="wl-dot" style="background:#a78bfa;"></span>Risk Cluster Pattern (20 pts)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIMITATIONS -->
+    <section id="limitations">
+      <div class="eyebrow">Responsible AI &amp; Disclosure</div>
+      <h2 class="sec-title">Limitations &amp; honest caveats</h2>
+      <div class="lim-grid">
+        <div class="panel lim-card">
+          <h4>Synthetic Fallback Datasets</h4>
+          <p>Out of the box, training uses realistic fallback CSVs matching exact UCI &amp; Kaggle schemas. Drop official <span class="code-inline">AirQualityUCI.csv</span> and <span class="code-inline">water_potability.csv</span> into <span class="code-inline">data/raw/</span>, delete <span class="code-inline">.sample_data_manifest.json</span>, and re-run <span class="code-inline">python train_all.py</span>.</p>
+        </div>
+        <div class="panel lim-card">
+          <h4>Water Label Noise &amp; Missing Hazards</h4>
+          <p>Kaggle Water Potability labels are noisy, imbalanced (~61/39), and omit microbial indicators (E. coli), heavy metals, and pesticides. A high score <strong>never</strong> guarantees safe drinking water — Isolation Forest provides label-free anomaly screening alongside it.</p>
+        </div>
+        <div class="panel lim-card">
+          <h4>Cross-Dataset Fusion Caveat</h4>
+          <p>UCI Air Quality and Kaggle Water Potability do not share timestamps or monitoring locations. Combined KMeans clustering explores multi-domain risk patterns rather than asserting causal air-to-water relationships.</p>
+        </div>
+        <div class="panel lim-card">
+          <h4>Screening Support Only</h4>
+          <p>All outputs are prioritization signals designed to guide field investigation and certified laboratory testing — never a replacement for official regulatory air monitors or drinking-water compliance tests.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div>Project Samrakshana · Integrated Community Environmental Risk Intelligence</div>
+      <div>Built with Python, scikit-learn, XGBoost, Starlette &amp; zero-dependency Canvas/SVG visuals</div>
+    </footer>
+  </main>
+
+  <script>
+    const RISK_COLORS = {
+      Low: "#22c55e",
+      Moderate: "#fbbf24",
+      High: "#fb923c",
+      Critical: "#ef4444",
+      Unknown: "#64748b",
+    };
+    const TIER_COLORS = {
+      "Low Risk": "#22c55e",
+      "Moderate Risk": "#fbbf24",
+      "Elevated Risk": "#fb923c",
+      "High Risk": "#ef4444",
+    };
+    const QUICK_PRESETS = {
+      clean: { no2: 28, pot: 82, cluster: "Low Risk", anom: false, wOff: false, aOff: false, cOff: false },
+      smog: { no2: 224, pot: 74, cluster: "Moderate Risk", anom: false, wOff: false, aOff: false, cOff: false },
+      water: { no2: 42, pot: 22, cluster: "High Risk", anom: true, wOff: false, aOff: false, cOff: false },
+      missing: { no2: 148, pot: 70, cluster: "Moderate Risk", anom: false, wOff: true, aOff: false, cOff: false },
+    };
+
+    const REPLAY_HOURS = [
+      { h: "00:00", no2: 34, pot: 79, cluster: "Low Risk", anom: false, note: "Quiet overnight baseline" },
+      { h: "04:00", no2: 29, pot: 81, cluster: "Low Risk", anom: false, note: "Cleanest pre-dawn air" },
+      { h: "08:00", no2: 118, pot: 74, cluster: "Moderate Risk", anom: false, note: "Morning rush-hour NO₂ surge" },
+      { h: "12:00", no2: 68, pot: 58, cluster: "Moderate Risk", anom: false, note: "Midday dispersion, slight water dip" },
+      { h: "15:00", no2: 74, pot: 26, cluster: "High Risk", anom: true, note: "Industrial runoff triggers water anomaly!" },
+      { h: "19:00", no2: 228, pot: 31, cluster: "High Risk", anom: true, note: "Evening inversion + water alert = CRITICAL" },
+      { h: "22:00", no2: 96, pot: 69, cluster: "Moderate Risk", anom: false, note: "Mitigation & traffic decline" },
+    ];
+
+    let REPORTS = null;
+    let LAST_EVAL = null;
+    let PCA_COORDS = [];
+    let ACTIVE_STAR = null;
+    let CURRENT_MODE = "quick";
+    let REPLAY_TIMER = null;
+    let REPLAY_IDX = 0;
+
+    function el(id) { return document.getElementById(id); }
+
+    async function loadReports() {
+      const r = await fetch("/api/reports");
+      REPORTS = await r.json();
+
+      if (REPORTS.is_synthetic_fallback) {
+        el("dataBadge").textContent = "Synthetic fallback data active · Drop real CSVs into data/raw/ anytime";
+      }
+
+      const ts = REPORTS.training_summary || {};
+      const air = REPORTS.air_report;
+      const wat = REPORTS.water_report;
+      const clu = REPORTS.cluster_report;
+
+      el("heroKpis").innerHTML = `
+        <div class="kpi-card">
+          <div class="kpi-val">${air ? air.best_metrics.r2.toFixed(3) : "—"}</div>
+          <div class="kpi-desc">Air model <strong>R²</strong> on chronological holdout (${air ? air.best_model : "NO₂"})</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val">${wat ? wat.best_metrics.roc_auc.toFixed(3) : "—"}</div>
+          <div class="kpi-desc">Water classifier <strong>ROC-AUC</strong> (${wat ? wat.best_model.replace(" Classifier","") : ""})</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val">${clu ? clu.n_observations.toLocaleString() : "—"}</div>
+          <div class="kpi-desc">Environmental snapshots clustered into <strong>${clu ? clu.best_k : "—"} risk profiles</strong></div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val">4</div>
+          <div class="kpi-desc">Independent components unified into one transparent <strong>0–100 risk score</strong></div>
+        </div>
+      `;
+
+      if (air) {
+        el("statAir").textContent = `${air.best_model.replace(" Regressor","")} · RMSE ${air.best_metrics.rmse.toFixed(2)} · R² ${air.best_metrics.r2.toFixed(3)}`;
+        drawAirTs(air);
+        drawAirBars(air);
+      }
+      if (wat) {
+        el("statWater").textContent = `${wat.best_model.replace(" Classifier","")} · AUC ${wat.best_metrics.roc_auc.toFixed(3)} · ${wat.anomaly_detection.test_anomaly_rate_pct}% anomalies`;
+        drawRoc(wat);
+        drawAnomHist(wat);
+      }
+      if (clu) {
+        el("statCluster").textContent = `k = ${clu.best_k} profiles · Silhouette ${clu.best_metrics.silhouette_score.toFixed(3)}`;
+        const v = clu.pca_explained_variance_pct;
+        el("subPcaVar").textContent = `PC1 (${v.PC1.toFixed(1)}%) + PC2 (${v.PC2.toFixed(1)}%) = ${v.total.toFixed(1)}% variance explained`;
+        renderClusterProfiles(clu, null);
+        drawPca(clu, null);
+        drawSilChart(clu);
+      }
+
+      buildLiveInputs();
+    }
+
+    function buildLiveInputs() {
+      const airDefaults = REPORTS?.presets?.["Normal Day"]?.air || {};
+      const watDefaults = REPORTS?.presets?.["Normal Day"]?.water || {};
+      const airCols = ["PT08.S1(CO)", "PT08.S2(NMHC)", "PT08.S3(NOx)", "PT08.S4(NO2)", "PT08.S5(O3)", "T", "RH", "hour"];
+      const watCols = ["ph", "Hardness", "Solids", "Chloramines", "Sulfate", "Turbidity"];
+
+      el("mlAirInputs").innerHTML = airCols.map(c => `
+        <div class="ml-field">
+          <label for="live_${c}">${c}</label>
+          <input id="live_${c}" type="number" step="any" value="${airDefaults[c] ?? 0}" />
+        </div>
+      `).join("");
+
+      el("mlWaterInputs").innerHTML = watCols.map(c => `
+        <div class="ml-field">
+          <label for="livew_${c}">${c}</label>
+          <input id="livew_${c}" type="number" step="any" value="${watDefaults[c] ?? 0}" />
+        </div>
+      `).join("");
+    }
+
+    async function evaluateQuick() {
+      const payload = {
+        no2: Number(el("sliderNo2").value),
+        potability_prob: Number(el("sliderWater").value) / 100,
+        cluster_tier: el("selCluster").value,
+        is_anomaly: el("chkAnomaly").checked,
+        water_offline: el("chkWaterOff").checked,
+        air_offline: el("chkAirOff").checked,
+        cluster_offline: el("chkClusterOff").checked,
+      };
+      el("valNo2").textContent = `${payload.no2} µg/m³`;
+      el("valWater").textContent = `${Math.round(payload.potability_prob * 100)}%`;
+
+      const res = await fetch("/api/evaluate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json();
+      renderEvaluation(data);
+    }
+
+    async function runLiveMl() {
+      const airCols = ["PT08.S1(CO)", "PT08.S2(NMHC)", "PT08.S3(NOx)", "PT08.S4(NO2)", "PT08.S5(O3)", "T", "RH", "hour"];
+      const watCols = ["ph", "Hardness", "Solids", "Chloramines", "Sulfate", "Turbidity"];
+      const air = { ...(REPORTS?.presets?.["Normal Day"]?.air || {}) };
+      const water = { ...(REPORTS?.presets?.["Normal Day"]?.water || {}) };
+      airCols.forEach(c => { air[c] = Number(el(`live_${c}`).value); });
+      watCols.forEach(c => { water[c] = Number(el(`livew_${c}`).value); });
+
+      const res = await fetch("/api/predict", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          air_enabled: el("liveAirOn").checked,
+          water_enabled: el("liveWaterOn").checked,
+          air,
+          water,
+        }),
+      });
+      const data = await res.json();
+      renderEvaluation(data);
+
+      if (data.cluster_result?.available && data.cluster_result.pca_x !== undefined) {
+        ACTIVE_STAR = data.cluster_result;
+        drawPca(REPORTS.cluster_report, ACTIVE_STAR);
+      }
+    }
+
+    function renderEvaluation(data) {
+      LAST_EVAL = data;
+      const s = data.summary;
+      const score = s.risk_score;
+      const color = RISK_COLORS[s.risk_level] || "#64748b";
+      const circ = 502.65;
+      const offset = score === null ? circ : circ * (1 - Math.min(100, Math.max(0, score)) / 100);
+
+      el("ringArc").setAttribute("stroke", color);
+      el("ringArc").setAttribute("stroke-dashoffset", offset.toFixed(2));
+      el("ringScore").textContent = score === null ? "N/A" : Math.round(score);
+      el("riskLabel").textContent = `${s.risk_level} risk`;
+      el("riskLabel").style.color = color;
+      el("riskActionLead").textContent = s.recommended_actions[0] || "Continue monitoring.";
+
+      el("pillConf").textContent = `Confidence: ${s.confidence_level}`;
+      el("pillCov").textContent = `Coverage: ${s.available_components.length} / 3`;
+      el("pillPts").textContent = s.max_available_points > 0 ? `${s.raw_points} / ${s.max_available_points} pts` : "Offline";
+
+      // Warnings
+      if (s.warnings?.length) {
+        el("warnContainer").innerHTML = `<div class="warn-box">${s.warnings.map(w => `• ${w}`).join("<br>")}</div>`;
+      } else {
+        el("warnContainer").innerHTML = "";
+      }
+
+      // Evidence
+      const sevColors = { info: "#22c55e", moderate: "#fbbf24", high: "#fb923c", critical: "#ef4444" };
+      el("evidenceList").innerHTML = s.triggered_rules.length
+        ? s.triggered_rules.map(r => `
+            <li class="ev-item">
+              <span class="ev-dot" style="background:${sevColors[r.severity] || "#64748b"}"></span>
+              <span><strong>${r.component}:</strong> ${r.evidence}</span>
+              <span class="ev-pts">${r.points}/${r.max_points} pts</span>
+            </li>
+          `).join("")
+        : `<li class="ev-item"><span class="ev-dot" style="background:#64748b"></span><span>All components offline — no evidence rules evaluated.</span><span class="ev-pts">—</span></li>`;
+
+      // Counterfactuals
+      const cfs = data.counterfactuals || [];
+      if (cfs.length) {
+        el("cfBox").style.display = "block";
+        el("cfList").innerHTML = cfs.map(c => `
+          <div class="cf-item">
+            <span>${c.action}</span>
+            <span class="cf-drop">−${c.score_drop} pts → ${c.new_level}</span>
+          </div>
+        `).join("");
+      } else {
+        el("cfBox").style.display = "none";
+      }
+
+      if (REPORTS?.cluster_report) {
+        renderClusterProfiles(REPORTS.cluster_report, data.cluster_result?.available ? data.cluster_result.cluster_id : null);
+      }
+    }
+
+    function applyQuickPreset(key) {
+      const p = QUICK_PRESETS[key];
+      if (!p) return;
+      document.querySelectorAll(".preset-pill").forEach(b => b.classList.toggle("active", b.dataset.preset === key));
+      el("sliderNo2").value = p.no2;
+      el("sliderWater").value = p.pot;
+      el("selCluster").value = p.cluster;
+      el("chkAnomaly").checked = p.anom;
+      el("chkWaterOff").checked = p.wOff;
+      el("chkAirOff").checked = p.aOff;
+      el("chkClusterOff").checked = p.cOff;
+      if (CURRENT_MODE === "quick") evaluateQuick();
+    }
+
+    function toggleReplay() {
+      const btn = el("btnReplay");
+      if (REPLAY_TIMER) {
+        clearInterval(REPLAY_TIMER);
+        REPLAY_TIMER = null;
+        btn.textContent = "▶ Play 24h city replay";
+        el("replayStatus").textContent = "24-hour replay paused.";
+        return;
+      }
+      if (CURRENT_MODE !== "quick") switchMode("quick");
+      btn.textContent = "❚❚ Pause replay";
+      const step = () => {
+        const pt = REPLAY_HOURS[REPLAY_IDX];
+        el("sliderNo2").value = pt.no2;
+        el("sliderWater").value = pt.pot;
+        el("selCluster").value = pt.cluster;
+        el("chkAnomaly").checked = pt.anom;
+        el("chkWaterOff").checked = false;
+        el("chkAirOff").checked = false;
+        el("chkClusterOff").checked = false;
+        el("replayHour").textContent = pt.h;
+        el("replayStatus").innerHTML = `<strong>${pt.h}</strong> · ${pt.note}`;
+        evaluateQuick();
+        REPLAY_IDX = (REPLAY_IDX + 1) % REPLAY_HOURS.length;
+      };
+      step();
+      REPLAY_TIMER = setInterval(step, 2200);
+    }
+
+    function exportBrief() {
+      if (!LAST_EVAL) return;
+      const s = LAST_EVAL.summary;
+      const lines = [
+        "# Project Samrakshana — Community Risk Advisory Brief",
+        `Generated: ${new Date().toISOString()}`,
+        "",
+        `## Overall Assessment: ${s.risk_level.toUpperCase()} (${s.risk_score ?? "N/A"} / 100)`,
+        `- Confidence: ${s.confidence_level}`,
+        `- Coverage: ${s.available_components.length} / 3 (${s.coverage_pct}%)`,
+        "",
+        "## Triggered Evidence Rules",
+        ...s.triggered_rules.map(r => `- [${r.severity.toUpperCase()}] ${r.component}: ${r.evidence} (${r.points}/${r.max_points} pts)`),
+        "",
+        "## Recommended Actions",
+        ...s.recommended_actions.map(a => `- ${a}`),
+        "",
+        ...(s.warnings.length ? ["## Warnings", ...s.warnings.map(w => `- ${w}`), ""] : []),
+        "_Disclaimer: Screening intelligence only. Verify alerts with certified regulatory air stations and lab water testing._",
+      ];
+      const blob = new Blob([lines.join("\n")], { type: "text/markdown" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `samrakshana-risk-brief-${s.risk_level.toLowerCase()}.md`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function switchMode(mode) {
+      CURRENT_MODE = mode;
+      el("modeQuick").classList.toggle("active", mode === "quick");
+      el("modeLive").classList.toggle("active", mode === "live");
+      el("quickControls").style.display = mode === "quick" ? "block" : "none";
+      el("liveControls").style.display = mode === "live" ? "block" : "none";
+      if (mode === "quick") evaluateQuick();
+      else runLiveMl();
+    }
+
+    /* ---------- Pure SVG Charts ---------- */
+    function drawAirTs(air) {
+      const svg = el("chartAirTs");
+      const actual = air.evaluation_samples.actual.slice(0, 90);
+      const pred = air.evaluation_samples.predicted.slice(0, 90);
+      const W = 520, H = 230, pad = { l: 42, r: 16, t: 16, b: 28 };
+      const maxY = Math.max(...actual, ...pred, 100) * 1.1;
+      const sx = i => pad.l + (i / Math.max(actual.length - 1, 1)) * (W - pad.l - pad.r);
+      const sy = v => H - pad.b - (v / maxY) * (H - pad.t - pad.b);
+
+      const pathA = actual.map((v, i) => `${i === 0 ? "M" : "L"}${sx(i).toFixed(1)},${sy(v).toFixed(1)}`).join(" ");
+      const pathP = pred.map((v, i) => `${i === 0 ? "M" : "L"}${sx(i).toFixed(1)},${sy(v).toFixed(1)}`).join(" ");
+      const ticks = [0, Math.round(maxY / 2), Math.round(maxY)];
+
+      svg.innerHTML = `
+        ${ticks.map(t => `<line x1="${pad.l}" y1="${sy(t)}" x2="${W - pad.r}" y2="${sy(t)}" stroke="rgba(148,178,162,0.12)"/><text x="${pad.l - 8}" y="${sy(t) + 4}" text-anchor="end" fill="#648272" font-size="10" font-family="JetBrains Mono">${t}</text>`).join("")}
+        <path d="${pathA}" fill="none" stroke="#94a3b8" stroke-width="1.8" opacity="0.8"/>
+        <path d="${pathP}" fill="none" stroke="#4ade80" stroke-width="2.1"/>
+        <text x="${pad.l}" y="14" fill="#94a3b8" font-size="10" font-family="Inter">— Actual NO₂</text>
+        <text x="${pad.l + 96}" y="14" fill="#4ade80" font-size="10" font-family="Inter">— Predicted (${air.best_model.replace(" Regressor","")})</text>
+      `;
+    }
+
+    function drawAirBars(air) {
+      const svg = el("chartAirBars");
+      const rows = air.model_comparison;
+      const W = 520, H = 230, pad = { l: 150, r: 44, t: 22, b: 22 };
+      const maxV = Math.max(...rows.map(r => r.rmse)) * 1.18;
+      const rowH = (H - pad.t - pad.b) / rows.length;
+
+      svg.innerHTML = rows.map((r, idx) => {
+        const y = pad.t + idx * rowH;
+        const wR = (r.rmse / maxV) * (W - pad.l - pad.r);
+        const wM = (r.mae / maxV) * (W - pad.l - pad.r);
+        return `
+          <text x="${pad.l - 10}" y="${y + 22}" text-anchor="end" fill="#d1fae5" font-size="11" font-family="Inter">${r.model.replace(" Regressor","")}</text>
+          <rect x="${pad.l}" y="${y + 8}" width="${wR}" height="12" rx="4" fill="#22c55e" opacity="0.9"/>
+          <text x="${pad.l + wR + 6}" y="${y + 18}" fill="#4ade80" font-size="10" font-family="JetBrains Mono">RMSE ${r.rmse.toFixed(2)}</text>
+          <rect x="${pad.l}" y="${y + 24}" width="${wM}" height="10" rx="4" fill="#38bdf8" opacity="0.8"/>
+          <text x="${pad.l + wM + 6}" y="${y + 33}" fill="#7dd3fc" font-size="10" font-family="JetBrains Mono">MAE ${r.mae.toFixed(2)}</text>
+        `;
+      }).join("");
+    }
+
+    function drawRoc(wat) {
+      const svg = el("chartRoc");
+      const W = 520, H = 230, pad = { l: 42, r: 16, t: 16, b: 30 };
+      const sx = x => pad.l + x * (W - pad.l - pad.r);
+      const sy = y => H - pad.b - y * (H - pad.t - pad.b);
+      const colors = ["#4ade80", "#38bdf8", "#fbbf24", "#c084fc"];
+      const entries = Object.entries(wat.roc_curves);
+
+      svg.innerHTML = `
+        <rect x="${pad.l}" y="${pad.t}" width="${W - pad.l - pad.r}" height="${H - pad.t - pad.b}" fill="none" stroke="rgba(148,178,162,0.16)"/>
+        <line x1="${sx(0)}" y1="${sy(0)}" x2="${sx(1)}" y2="${sy(1)}" stroke="#64748b" stroke-dasharray="5,5"/>
+        ${entries.map(([name, c], i) => {
+          const d = c.fpr.map((x, j) => `${j === 0 ? "M" : "L"}${sx(x).toFixed(1)},${sy(c.tpr[j]).toFixed(1)}`).join(" ");
+          return `<path d="${d}" fill="none" stroke="${colors[i % colors.length]}" stroke-width="2" opacity="0.92"/>`;
+        }).join("")}
+        ${entries.map(([name], i) => `<text x="${W - pad.r - 8}" y="${H - pad.b - 10 - i * 16}" text-anchor="end" fill="${colors[i % colors.length]}" font-size="10" font-family="Inter">${name.replace(" Classifier","")}</text>`).join("")}
+        <text x="${W / 2}" y="${H - 8}" text-anchor="middle" fill="#648272" font-size="10">False Positive Rate</text>
+      `;
+    }
+
+    function drawAnomHist(wat) {
+      const svg = el("chartAnom");
+      const h = wat.anomaly_detection.train_score_histogram;
+      const counts = h.counts, edges = h.edges;
+      const W = 520, H = 230, pad = { l: 38, r: 16, t: 22, b: 28 };
+      const maxC = Math.max(...counts) * 1.1;
+      const minE = edges[0], maxE = edges[edges.length - 1];
+      const sx = v => pad.l + ((v - minE) / (maxE - minE)) * (W - pad.l - pad.r);
+      const bw = (W - pad.l - pad.r) / counts.length - 2;
+      const zeroX = sx(0);
+
+      svg.innerHTML = `
+        ${counts.map((c, i) => {
+          const center = (edges[i] + edges[i + 1]) / 2;
+          const barH = (c / maxC) * (H - pad.t - pad.b);
+          const x = sx(edges[i]) + 1;
+          const y = H - pad.b - barH;
+          return `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${Math.max(bw, 2).toFixed(1)}" height="${barH.toFixed(1)}" rx="2" fill="${center < 0 ? "#ef4444" : "#10b981"}" opacity="0.86"/>`;
+        }).join("")}
+        <line x1="${zeroX.toFixed(1)}" y1="${pad.t}" x2="${zeroX.toFixed(1)}" y2="${H - pad.b}" stroke="#f87171" stroke-width="2" stroke-dasharray="4,4"/>
+        <text x="${zeroX.toFixed(1)}" y="${pad.t - 6}" text-anchor="middle" fill="#fca5a5" font-size="10" font-family="JetBrains Mono">Anomaly cutoff (0.0)</text>
+        <text x="${W / 2}" y="${H - 8}" text-anchor="middle" fill="#648272" font-size="10">Isolation Forest Normality Score</text>
+      `;
+    }
+
+    function drawSilChart(clu) {
+      const svg = el("chartSil");
+      const rows = clu.k_optimization_table;
+      const W = 400, H = 130, pad = { l: 34, r: 16, t: 16, b: 24 };
+      const minY = Math.min(...rows.map(r => r.silhouette_score)) - 0.02;
+      const maxY = Math.max(...rows.map(r => r.silhouette_score)) + 0.02;
+      const sx = k => pad.l + ((k - 2) / 4) * (W - pad.l - pad.r);
+      const sy = v => H - pad.b - ((v - minY) / (maxY - minY)) * (H - pad.t - pad.b);
+      const path = rows.map((r, i) => `${i === 0 ? "M" : "L"}${sx(r.k)},${sy(r.silhouette_score)}`).join(" ");
+
+      svg.innerHTML = `
+        <path d="${path}" fill="none" stroke="#22c55e" stroke-width="2.2"/>
+        ${rows.map(r => `
+          <circle cx="${sx(r.k)}" cy="${sy(r.silhouette_score)}" r="${r.k === clu.best_k ? 6 : 4}" fill="${r.k === clu.best_k ? "#facc15" : "#4ade80"}" stroke="#05110b" stroke-width="1.5"/>
+          <text x="${sx(r.k)}" y="${H - 7}" text-anchor="middle" fill="#94b2a2" font-size="10" font-family="JetBrains Mono">k=${r.k}</text>
+        `).join("")}
+      `;
+    }
+
+    function renderClusterProfiles(clu, activeCid) {
+      el("profileList").innerHTML = clu.cluster_profiles.map(p => `
+        <div class="profile-row ${p.cluster_id === activeCid ? "active-cluster" : ""}">
+          <div class="profile-top">
+            <span style="color:${TIER_COLORS[p.risk_tier] || "#4ade80"}">${p.cluster_name}</span>
+            <span class="profile-meta">${p.sample_pct}%</span>
+          </div>
+          <div class="profile-meta">Severity ${p.severity_score > 0 ? "+" : ""}${p.severity_score} · ${p.top_risk_drivers[0] || "baseline"}</div>
+        </div>
+      `).join("");
+    }
+
+    function drawPca(clu, star) {
+      const canvas = el("pcaCanvas");
+      const ctx = canvas.getContext("2d");
+      const W = canvas.width, H = canvas.height, pad = 38;
+      ctx.clearRect(0, 0, W, H);
+
+      const pts = clu.pca_points;
+      const xs = pts.x, ys = pts.y;
+      const minX = Math.min(...xs) - 0.5, maxX = Math.max(...xs) + 0.5;
+      const minY = Math.min(...ys) - 0.5, maxY = Math.max(...ys) + 0.5;
+      const sx = x => pad + ((x - minX) / (maxX - minX)) * (W - pad * 2);
+      const sy = y => H - pad - ((y - minY) / (maxY - minY)) * (H - pad * 2);
+
+      // subtle grid
+      ctx.strokeStyle = "rgba(148,178,162,0.08)";
+      ctx.lineWidth = 1;
+      for (let i = 0; i <= 4; i++) {
+        const gx = pad + (i / 4) * (W - pad * 2);
+        const gy = pad + (i / 4) * (H - pad * 2);
+        ctx.beginPath(); ctx.moveTo(gx, pad); ctx.lineTo(gx, H - pad); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(pad, gy); ctx.lineTo(W - pad, gy); ctx.stroke();
+      }
+
+      PCA_COORDS = [];
+      for (let i = 0; i < xs.length; i++) {
+        const px = sx(xs[i]), py = sy(ys[i]);
+        const tier = pts.risk_tier[i];
+        ctx.fillStyle = TIER_COLORS[tier] || "#4ade80";
+        ctx.globalAlpha = 0.62;
+        ctx.beginPath(); ctx.arc(px, py, 4.2, 0, Math.PI * 2); ctx.fill();
+        PCA_COORDS.push({ px, py, i, tier, no2: pts.no2[i], phd: pts.ph_deviation[i], turb: pts.turbidity[i], cid: pts.cluster_id[i] });
+      }
+      ctx.globalAlpha = 1;
+
+      // Centroids
+      clu.pca_centroids.forEach(c => {
+        const cx = sx(c.x), cy = sy(c.y);
+        ctx.fillStyle = "#05110b";
+        ctx.strokeStyle = "#ecfdf5";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy - 8); ctx.lineTo(cx + 8, cy); ctx.lineTo(cx, cy + 8); ctx.lineTo(cx - 8, cy);
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = "#ecfdf5";
+        ctx.font = "600 11px JetBrains Mono";
+        ctx.fillText(`C${c.cluster_id}`, cx + 10, cy + 4);
+      });
+
+      // Live observation star
+      if (star) {
+        const stx = sx(star.pca_x), sty = sy(star.pca_y);
+        ctx.fillStyle = "#facc15";
+        ctx.strokeStyle = "#05110b";
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        for (let i = 0; i < 10; i++) {
+          const r = i % 2 === 0 ? 14 : 6;
+          const a = (Math.PI / 5) * i - Math.PI / 2;
+          const vx = stx + Math.cos(a) * r, vy = sty + Math.sin(a) * r;
+          if (i === 0) ctx.moveTo(vx, vy); else ctx.lineTo(vx, vy);
+        }
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = "#fde047";
+        ctx.font = "700 12px Inter";
+        ctx.fillText("Live sample", stx + 16, sty + 4);
+      }
+    }
+
+    // Canvas hover tooltip
+    el("pcaCanvas").addEventListener("mousemove", (e) => {
+      const rect = e.target.getBoundingClientRect();
+      const scaleX = e.target.width / rect.width;
+      const scaleY = e.target.height / rect.height;
+      const mx = (e.clientX - rect.left) * scaleX;
+      const my = (e.clientY - rect.top) * scaleY;
+      let hit = null, bestD = 12;
+      for (const p of PCA_COORDS) {
+        const d = Math.hypot(p.px - mx, p.py - my);
+        if (d < bestD) { bestD = d; hit = p; }
+      }
+      const tip = el("pcaTooltip");
+      if (hit) {
+        tip.style.display = "block";
+        tip.style.left = `${(e.clientX - rect.left) + 14}px`;
+        tip.style.top = `${(e.clientY - rect.top) + 14}px`;
+        tip.innerHTML = `<strong style="color:${TIER_COLORS[hit.tier]}">Cluster ${hit.cid} · ${hit.tier}</strong><br>NO₂: ${hit.no2} µg/m³<br>pH dev: ${hit.phd}<br>Turbidity: ${hit.turb} NTU`;
+      } else {
+        tip.style.display = "none";
+      }
+    });
+    el("pcaCanvas").addEventListener("mouseleave", () => { el("pcaTooltip").style.display = "none"; });
+
+    // Event bindings
+    ["sliderNo2", "sliderWater", "selCluster", "chkAnomaly", "chkWaterOff", "chkAirOff", "chkClusterOff"].forEach(id => {
+      el(id).addEventListener("input", evaluateQuick);
+      el(id).addEventListener("change", evaluateQuick);
+    });
+    document.querySelectorAll(".preset-pill").forEach(btn => {
+      btn.addEventListener("click", () => applyQuickPreset(btn.dataset.preset));
+    });
+    el("modeQuick").addEventListener("click", () => switchMode("quick"));
+    el("modeLive").addEventListener("click", () => switchMode("live"));
+    el("btnRunMl").addEventListener("click", runLiveMl);
+    el("btnReplay").addEventListener("click", toggleReplay);
+    el("btnExport").addEventListener("click", exportBrief);
+
+    loadReports().then(evaluateQuick);
+  </script>
+</body>
+</html>

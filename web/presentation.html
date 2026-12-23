@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project Samrakshana — Interactive Presentation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #05110b;
+      --card: rgba(11, 28, 19, 0.84);
+      --card-alt: rgba(16, 40, 27, 0.9);
+      --border: rgba(52, 211, 153, 0.2);
+      --text: #ecfdf5;
+      --muted: #94b2a2;
+      --emerald: #4ade80;
+      --green: #22c55e;
+      --cyan: #22d3ee;
+      --amber: #fbbf24;
+      --orange: #fb923c;
+      --red: #f87171;
+      --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+      --font-body: 'Inter', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--text);
+      overflow: hidden;
+      height: 100vh;
+      width: 100vw;
+      background-image:
+        radial-gradient(60% 48% at 18% 0%, rgba(16,185,129,0.22), transparent 60%),
+        radial-gradient(50% 40% at 88% 8%, rgba(6,182,212,0.16), transparent 65%);
+    }
+    .deck { position: relative; width: 100%; height: 100%; }
+    .slide {
+      position: absolute; inset: 0;
+      padding: 46px 68px 80px;
+      display: flex; flex-direction: column; justify-content: center;
+      opacity: 0; pointer-events: none;
+      transform: translateY(18px) scale(0.99);
+      transition: opacity 0.4s ease, transform 0.45s cubic-bezier(.22,1,.36,1);
+    }
+    .slide.active { opacity: 1; pointer-events: auto; transform: translateY(0) scale(1); }
+
+    .eyebrow {
+      font-family: var(--font-mono); font-size: 0.78rem; font-weight: 600;
+      letter-spacing: 0.14em; text-transform: uppercase; color: var(--emerald); margin-bottom: 10px;
+    }
+    h1 { font-family: var(--font-display); font-size: clamp(2.6rem, 5.2vw, 4.4rem); font-weight: 800; line-height: 1.06; letter-spacing: -0.03em; }
+    h2 { font-family: var(--font-display); font-size: clamp(1.9rem, 3.2vw, 2.75rem); font-weight: 800; letter-spacing: -0.025em; line-height: 1.12; margin-bottom: 10px; }
+    .sub { color: var(--muted); font-size: 1.06rem; max-width: 820px; margin-bottom: 26px; }
+    .grad { background: linear-gradient(95deg, #4ade80, #2dd4bf 55%, #38bdf8); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 18px; padding: 22px 24px;
+    }
+    .card.alt { background: var(--card-alt); border-color: rgba(74,222,128,0.4); }
+    .card h3 { font-family: var(--font-display); font-size: 1.12rem; margin-bottom: 8px; }
+    .card p, .card li { font-size: 0.92rem; color: var(--muted); line-height: 1.5; }
+    .card ul { list-style: none; display: grid; gap: 8px; margin-top: 8px; }
+    .card li::before { content: "▸ "; color: var(--emerald); font-weight: 700; }
+
+    .pill {
+      display: inline-block; padding: 4px 12px; border-radius: 999px;
+      font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      background: var(--emerald); color: #03150b; margin-bottom: 12px;
+    }
+    .pill.outline { background: rgba(16,185,129,0.1); border: 1px solid var(--border); color: #a7f3d0; }
+    .stat-num { font-family: var(--font-display); font-size: 2.3rem; font-weight: 800; color: var(--emerald); line-height: 1.05; margin-bottom: 6px; }
+    .stat-lbl { font-size: 0.85rem; color: var(--muted); }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid rgba(52,211,153,0.14); }
+    th { font-family: var(--font-mono); font-size: 0.76rem; color: var(--emerald); text-transform: uppercase; letter-spacing: 0.06em; }
+    td strong { color: var(--text); }
+
+    .bar-row { display: grid; grid-template-columns: 160px 1fr 78px; align-items: center; gap: 12px; margin: 10px 0; font-size: 0.88rem; }
+    .bar-track { height: 14px; background: rgba(148,178,162,0.14); border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; }
+
+    .weight-strip { display: flex; height: 34px; border-radius: 12px; overflow: hidden; margin: 14px 0 18px; }
+    .weight-strip > div { display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.84rem; color: #03150b; }
+
+    /* Chrome */
+    .progress { position: fixed; top: 0; left: 0; height: 3px; background: linear-gradient(90deg, #22c55e, #22d3ee); transition: width 0.35s ease; z-index: 20; }
+    .controls {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      display: flex; align-items: center; gap: 12px;
+      padding: 8px 16px; border-radius: 999px;
+      background: rgba(5,17,11,0.85); border: 1px solid var(--border);
+      backdrop-filter: blur(12px); z-index: 20; font-size: 0.82rem; color: var(--muted);
+    }
+    .ctrl-btn {
+      background: rgba(16,40,27,0.85); color: var(--text); border: 1px solid var(--border);
+      border-radius: 999px; padding: 6px 14px; font-weight: 600; font-size: 0.8rem; cursor: pointer;
+    }
+    .ctrl-btn:hover { border-color: var(--emerald); color: var(--emerald); }
+    .notes-drawer {
+      position: fixed; bottom: 72px; left: 50%; transform: translateX(-50%);
+      width: min(820px, 90vw); padding: 14px 18px; border-radius: 14px;
+      background: rgba(5,17,11,0.95); border: 1px solid var(--emerald);
+      font-size: 0.86rem; color: #d1fae5; display: none; z-index: 25;
+    }
+    .notes-drawer.open { display: block; }
+  </style>
+</head>
+<body>
+  <div class="progress" id="progressBar"></div>
+  <div class="deck" id="deck">
+
+    <!-- 1. HERO -->
+    <section class="slide active" data-notes="Introduce Project Samrakshana: turning fragmented air, water, and pattern signals into one explainable 0–100 community risk score." style="text-align:center;">
+      <div><span class="pill outline">Environmental Protection &amp; Community Well-being</span></div>
+      <div style="font-family:var(--font-mono);color:var(--cyan);font-size:0.95rem;margin-bottom:10px;letter-spacing:0.08em;">PROJECT SAMRAKSHANA</div>
+      <h1>One city. Three ML models.<br><span class="grad">One explainable risk score.</span></h1>
+      <p class="sub" style="margin:18px auto 34px;">Integrated Community Environmental Risk Intelligence — combining air-pollution regression, water-quality classification &amp; anomaly detection, and multi-domain clustering.</p>
+      <div class="grid-4" style="max-width:1040px;margin:0 auto;text-align:left;">
+        <div class="card"><div class="stat-num">0.958</div><div class="stat-lbl">Air NO₂ R² (XGBoost, chronological holdout)</div></div>
+        <div class="card"><div class="stat-num">0.716</div><div class="stat-lbl">Water ROC-AUC (+ 5.34% anomaly flag)</div></div>
+        <div class="card"><div class="stat-num">1,200</div><div class="stat-lbl">Snapshots clustered into k = 5 regimes</div></div>
+        <div class="card"><div class="stat-num">0–100</div><div class="stat-lbl">Transparent score citing exact rules</div></div>
+      </div>
+    </section>
+
+    <!-- 2. PROBLEM -->
+    <section class="slide" data-notes="Highlight siloed data, sensor failures, noisy water labels, and the need for explainable, fault-tolerant community risk intelligence.">
+      <div class="eyebrow">Problem Statement</div>
+      <h2>Fragmented environmental data delays action</h2>
+      <p class="sub">Cities monitor air, water, and conditions in separate silos — leaders need unified, explainable evidence.</p>
+      <div class="grid-2">
+        <div style="display:grid;gap:14px;">
+          <div class="card"><h3>Siloed Monitoring</h3><p>Air stations, water labs, and sensor logs live in separate formats without a unified risk view.</p></div>
+          <div class="card"><h3>Missing &amp; Noisy Signals</h3><p>Air sensors emit -200 gaps; water labs skip pH (~15%) and Sulfate (~24%); labels contain noise.</p></div>
+          <div class="card"><h3>Opaque Warnings Fail</h3><p>Decision-makers need exact rules showing why risk rose and what to verify first.</p></div>
+        </div>
+        <div class="card alt" style="display:flex;flex-direction:column;justify-content:center;">
+          <span class="pill" style="align-self:flex-start;">Our Solution</span>
+          <h3 style="font-size:1.45rem;margin-bottom:12px;">Unified evidence — never guesses safety</h3>
+          <ul>
+            <li>3 independent ML models for air, water, and pattern discovery</li>
+            <li>Label-free Isolation Forest catches chemical spikes missed by labels</li>
+            <li>Fixed 100-point rule engine explains every triggered threshold</li>
+            <li>Graceful degradation renormalizes scores when sensors go offline</li>
+            <li>Safety overrides enforce minimum High risk for severe alerts</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ARCHITECTURE -->
+    <section class="slide" data-notes="Walk through all 4 team challenge components and emphasize clean modular .joblib + JSON artifacts.">
+      <div class="eyebrow">System Architecture</div>
+      <h2>Four components, one platform</h2>
+      <p class="sub">Independent ML pipelines unified behind a transparent rule engine and interactive dashboards.</p>
+      <div class="grid-4">
+        <div class="card"><span class="pill">Member 1</span><h3>Air Pollution Prediction</h3><p>Predicts NO₂(GT) from 5 metal-oxide sensors, meteorology, and calendar features. Reference gases excluded.</p><div style="margin-top:16px;font-family:var(--font-mono);color:var(--emerald);font-size:0.82rem;">XGBoost · R² 0.958</div></div>
+        <div class="card"><span class="pill">Member 2</span><h3>Water + Anomaly Detection</h3><p>Potability classifier inside median-imputation pipelines paired with unsupervised Isolation Forest.</p><div style="margin-top:16px;font-family:var(--font-mono);color:var(--emerald);font-size:0.82rem;">AUC 0.716 · 5.34% flag</div></div>
+        <div class="card"><span class="pill">Member 3</span><h3>Environmental Clustering</h3><p>K-Means across 11 standardized air &amp; water indicators with silhouette optimization &amp; 2D PCA.</p><div style="margin-top:16px;font-family:var(--font-mono);color:var(--emerald);font-size:0.82rem;">k = 5 · Sil 0.173</div></div>
+        <div class="card alt"><span class="pill" style="background:var(--cyan);">Member 4</span><h3>Integrated Risk App</h3><p>Dark-emerald web app + Streamlit dashboard, rule engine, 24h replay, counterfactuals &amp; brief export.</p><div style="margin-top:16px;font-family:var(--font-mono);color:var(--cyan);font-size:0.82rem;">0–100 score · evidence</div></div>
+      </div>
+    </section>
+
+    <!-- 4. DATASETS -->
+    <section class="slide" data-notes="Be upfront about synthetic fallback CSVs and show exact drop-in instructions for real UCI & Kaggle datasets.">
+      <div class="eyebrow">Data Engineering</div>
+      <h2>Exact open-data schemas, zero-friction pipeline</h2>
+      <div class="grid-2" style="margin-top:14px;">
+        <div class="card">
+          <span class="pill">UCI Air Quality</span>
+          <h3>AirQualityUCI.csv (Hourly)</h3>
+          <ul>
+            <li>Auto-detects semicolon (;) delimiter &amp; comma decimals (,)</li>
+            <li>Converts -200 sentinel gaps cleanly to NaN</li>
+            <li>2,183 usable hourly rows (1,746 train / 437 test)</li>
+            <li>Target: NO₂(GT) (µg/m³) · Reference gases excluded</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="pill" style="background:var(--cyan);">Kaggle Water Potability</span>
+          <h3>water_potability.csv (Lab Samples)</h3>
+          <ul>
+            <li>3,276 samples across 9 physicochemical parameters</li>
+            <li>Class imbalance: ~39% Potable / ~61% Non-Potable</li>
+            <li>Missingness in Sulfate (~24%), pH (~15%), THM (~5%)</li>
+            <li>Median imputation strictly inside sklearn Pipelines</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card alt" style="margin-top:18px;border-color:rgba(251,191,36,0.45);">
+        <p style="color:#fde68a;"><strong>Honest Disclosure:</strong> Saved benchmarks use realistic synthetic fallback CSVs matching exact UCI &amp; Kaggle schemas. Drop real CSVs into <code>data/raw/</code>, remove <code>.sample_data_manifest.json</code>, and re-run <code>python train_all.py</code>.</p>
+      </div>
+    </section>
+
+    <!-- 5. AIR MODEL -->
+    <section class="slide" data-notes="Highlight chronological 80/20 split and exclusion of reference gas analyzers to mirror real low-cost sensor stations.">
+      <div class="eyebrow">Component 1 · Regression</div>
+      <h2>Air pollution prediction — NO₂(GT)</h2>
+      <p class="sub">Chronological 80/20 split (1,746 train / 437 test) prevents future-to-past autocorrelation leakage.</p>
+      <div class="grid-2">
+        <div class="card">
+          <h3>RMSE Comparison (µg/m³, lower is better)</h3>
+          <div style="margin-top:18px;">
+            <div class="bar-row"><strong>XGBoost</strong><div class="bar-track"><div class="bar-fill" style="width:88%;background:var(--emerald);"></div></div><span style="font-family:var(--font-mono);color:var(--emerald);">7.995</span></div>
+            <div class="bar-row"><span>Random Forest</span><div class="bar-track"><div class="bar-fill" style="width:93%;background:var(--cyan);"></div></div><span style="font-family:var(--font-mono);">8.377</span></div>
+            <div class="bar-row"><span>Linear Reg.</span><div class="bar-track"><div class="bar-fill" style="width:100%;background:#64748b;"></div></div><span style="font-family:var(--font-mono);">9.042</span></div>
+          </div>
+          <p style="margin-top:20px;font-size:0.84rem;">Top drivers: <strong>PT08.S5(O3)</strong> 52.7% · <strong>PT08.S4(NO2)</strong> 27.1% · <strong>PT08.S3(NOx)</strong> 13.2%</p>
+        </div>
+        <div class="card alt">
+          <span class="pill">Selected Model</span>
+          <h3 style="font-size:1.55rem;">XGBoost Regressor</h3>
+          <div class="grid-3" style="margin-top:22px;">
+            <div><div class="stat-num" style="font-size:1.85rem;">7.995</div><div class="stat-lbl">RMSE µg/m³</div></div>
+            <div><div class="stat-num" style="font-size:1.85rem;color:var(--cyan);">6.064</div><div class="stat-lbl">MAE µg/m³</div></div>
+            <div><div class="stat-num" style="font-size:1.85rem;">0.9575</div><div class="stat-lbl">R² score</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. WATER CLASSIFIER -->
+    <section class="slide" data-notes="Explain why ROC-AUC and F1 matter more than Accuracy under class imbalance and label noise.">
+      <div class="eyebrow">Component 2 · Classification</div>
+      <h2>Water potability classifier (4 models compared)</h2>
+      <div class="card" style="margin-top:16px;">
+        <table>
+          <thead><tr><th>Model</th><th>Accuracy</th><th>Precision</th><th>Recall</th><th>F1</th><th>ROC-AUC</th></tr></thead>
+          <tbody>
+            <tr style="background:rgba(34,197,94,0.1);"><td><strong>XGBoost Classifier ★</strong></td><td>0.6402</td><td>0.5180</td><td>0.6397</td><td>0.5725</td><td><strong style="color:var(--emerald);">0.7158</strong></td></tr>
+            <tr><td>Gradient Boosting</td><td>0.6662</td><td>0.5737</td><td>0.4413</td><td>0.4989</td><td>0.7033</td></tr>
+            <tr><td>Random Forest</td><td>0.6509</td><td>0.5290</td><td>0.6640</td><td>0.5889</td><td>0.6913</td></tr>
+            <tr><td>Logistic Regression</td><td>0.5808</td><td>0.4573</td><td>0.6073</td><td>0.5217</td><td>0.6331</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="grid-4" style="margin-top:18px;">
+        <div class="card alt"><div class="stat-num" style="font-size:1.8rem;">262</div><div class="stat-lbl">True Non-Potable (TN)</div></div>
+        <div class="card"><div class="stat-num" style="font-size:1.8rem;color:var(--amber);">147</div><div class="stat-lbl">False Alarms (FP)</div></div>
+        <div class="card"><div class="stat-num" style="font-size:1.8rem;color:var(--orange);">89</div><div class="stat-lbl">Missed Potable (FN)</div></div>
+        <div class="card alt"><div class="stat-num" style="font-size:1.8rem;color:var(--cyan);">158</div><div class="stat-lbl">True Potable (TP)</div></div>
+      </div>
+    </section>
+
+    <!-- 7. ANOMALY DETECTION -->
+    <section class="slide" data-notes="Key judge takeaway: Isolation Forest catches chemical anomalies completely without potability labels.">
+      <div class="eyebrow">Component 2 · Unsupervised Screening</div>
+      <h2>Why anomaly detection is essential</h2>
+      <div class="grid-3" style="margin:14px 0 18px;">
+        <div class="card alt" style="border-color:rgba(248,113,113,0.45);"><div class="stat-num" style="color:var(--red);">35</div><div class="stat-lbl">Test anomalies flagged (of 656 samples)</div></div>
+        <div class="card alt" style="border-color:rgba(251,146,60,0.45);"><div class="stat-num" style="color:var(--orange);">5.34%</div><div class="stat-lbl">Test anomaly rate (contamination=0.06)</div></div>
+        <div class="card alt"><div class="stat-num">Label-Free</div><div class="stat-lbl">Isolation Forest ignores noisy labels</div></div>
+      </div>
+      <div class="card">
+        <h3>Water Label Limitations</h3>
+        <ul>
+          <li><strong>Label noise:</strong> Public potability labels are only weakly separable from 9 physicochemical parameters.</li>
+          <li><strong>Class imbalance:</strong> ~61% Non-Potable vs ~39% Potable requires balanced weights, F1 &amp; ROC-AUC.</li>
+          <li><strong>Missing hazards:</strong> No E. coli, coliform bacteria, heavy metals, or pesticides — safe score ≠ safe drinking water.</li>
+          <li><strong>Dual defense:</strong> Anomaly detection flags extreme acidic, alkaline, turbid, or high-TDS spikes for urgent lab testing.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 8. CLUSTERING -->
+    <section class="slide" data-notes="Point out how unsupervised KMeans cleanly separated air-dominant stress, alkaline/DBP contamination, and acidic/turbid contamination.">
+      <div class="eyebrow">Component 3 · Clustering</div>
+      <h2>Five environmental risk regimes (k = 5)</h2>
+      <p class="sub">K-Means silhouette-optimized across k = 2..6 (Silhouette 0.1732 · Davies-Bouldin 1.4274 · 2D PCA 41.9% variance).</p>
+      <div class="card">
+        <table>
+          <thead><tr><th>Cluster</th><th>Tier</th><th>Share</th><th>Severity</th><th>Top Defining Driver</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Cluster 2</strong></td><td style="color:var(--emerald);">Low Risk</td><td>25.8%</td><td>−0.338</td><td>Baseline warm, clean air &amp; water</td></tr>
+            <tr><td><strong>Cluster 3</strong></td><td style="color:var(--amber);">Moderate Risk</td><td>33.8%</td><td>−0.298</td><td>Cooler, higher-humidity baseline (RH +0.95σ)</td></tr>
+            <tr><td><strong>Cluster 1</strong></td><td style="color:var(--amber);">Moderate Risk</td><td>35.2%</td><td>+0.332</td><td>Air-dominant stress (NO₂ +0.98σ, CO +0.96σ)</td></tr>
+            <tr><td><strong>Cluster 4</strong></td><td style="color:var(--orange);">Elevated Risk</td><td>2.8%</td><td>+1.031</td><td>Alkaline/DBP water spike (OC +3.12σ, THM +3.06σ)</td></tr>
+            <tr><td><strong>Cluster 0</strong></td><td style="color:var(--red);">High Risk</td><td>2.5%</td><td>+1.720</td><td>Acidic/turbid water (Turbidity +3.57σ, Solids +2.91σ)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 9. RULE ENGINE -->
+    <section class="slide" data-notes="Emphasize graceful degradation and safety override floors — missing sensors never pretend to be safe.">
+      <div class="eyebrow">Component 4 · Explainable Risk Fusion</div>
+      <h2>Transparent 100-point rule engine</h2>
+      <div class="weight-strip">
+        <div style="width:40%;background:#22c55e;">Air NO₂ · 40 pts</div>
+        <div style="width:24%;background:#22d3ee;">Water · 24 pts</div>
+        <div style="width:16%;background:#fb923c;">Anomaly · 16</div>
+        <div style="width:20%;background:#a78bfa;">Cluster · 20 pts</div>
+      </div>
+      <div class="grid-3">
+        <div class="card"><h3>Air Thresholds (40 pts)</h3><p>&lt; 40 µg/m³ → 0 pts<br>40–99 → 12 pts<br>100–199 → 26 pts<br>≥ 200 (WHO 1-hr) → 40 pts</p></div>
+        <div class="card"><h3>Water + Anomaly (40 pts)</h3><p>P(Potable) ≥ 65% → 0 pts<br>45–64% → 10 · 30–44% → 18<br>&lt; 30% → 24 pts<br>Anomaly Flag → +16 pts</p></div>
+        <div class="card"><h3>Cluster Tier (20 pts)</h3><p>Low Risk → 0 pts<br>Moderate Risk → 10 pts<br>Elevated Risk → 15 pts<br>High Risk → 20 pts</p></div>
+      </div>
+      <div class="card alt" style="margin-top:16px;">
+        <p style="color:#d1fae5;"><strong>Graceful Degradation:</strong> Missing sensors normalize scores over available weight, reduce confidence (High → Medium → Low → Insufficient Data), and emit explicit warnings. <strong>Safety Floor:</strong> Severe NO₂ (≥ 200) or low potability + anomaly guarantees minimum <strong>High Risk</strong>.</p>
+      </div>
+    </section>
+
+    <!-- 10. INNOVATION -->
+    <section class="slide" data-notes="Highlight interactive extras: 24h city replay, counterfactuals, live .joblib mode, and exportable incident brief.">
+      <div class="eyebrow">Live Application</div>
+      <h2>Simple, innovative &amp; judge-ready</h2>
+      <div class="grid-3" style="margin-top:14px;">
+        <div class="card"><h3>Dual-Mode Calculator</h3><p>Quick Simulator sliders AND real Live ML Pipeline running XGBoost, Isolation Forest &amp; KMeans artifacts.</p></div>
+        <div class="card"><h3>24-Hour City Replay</h3><p>Watch risk ring, rules, and NO₂ animate through rush-hour smog and industrial runoff.</p></div>
+        <div class="card"><h3>Counterfactual What-Ifs</h3><p>Shows which single intervention reduces the community risk score fastest.</p></div>
+        <div class="card"><h3>Incident Brief Export</h3><p>One-click downloadable Markdown advisory with rules, confidence &amp; actions.</p></div>
+        <div class="card"><h3>Interactive 2D PCA</h3><p>Hoverable risk landscape with live glowing star marker for the active observation.</p></div>
+        <div class="card alt"><h3>Streamlit Companion</h3><p>5-tab light/dark Plotly dashboard (<code>app.py</code>) verified with 0 exceptions &amp; 0 warnings.</p></div>
+      </div>
+    </section>
+
+    <!-- 11. VERIFICATION -->
+    <section class="slide" data-notes="Walk through verified outputs across every preset and offline failure scenario.">
+      <div class="eyebrow">Verification &amp; QA</div>
+      <h2>8/8 unit tests passing · Live API verified</h2>
+      <div class="card" style="margin-top:16px;">
+        <table>
+          <thead><tr><th>Scenario</th><th>Risk Level</th><th>Score</th><th>Confidence</th><th>Coverage</th><th>Behavior Verified</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Normal Day</strong></td><td style="color:var(--emerald);">Low</td><td>12 / 100</td><td>High</td><td>3 / 3</td><td>Routine monitoring baseline</td></tr>
+            <tr><td><strong>High Smog Event</strong></td><td style="color:var(--orange);">High</td><td>50 / 100</td><td>High</td><td>3 / 3</td><td>Severe NO₂ raises advisory</td></tr>
+            <tr><td><strong>Water Alert</strong></td><td style="color:var(--red);">High</td><td>72 / 100</td><td>High</td><td>3 / 3</td><td>Low potability + anomaly stack</td></tr>
+            <tr><td><strong>Missing Sensor Data</strong></td><td style="color:var(--amber);">High</td><td>60 / 100</td><td>Medium</td><td>2 / 3</td><td>Score normalized + explicit warning</td></tr>
+            <tr><td><strong>Both Offline</strong></td><td style="color:var(--muted);">Unknown</td><td>N / A</td><td>Insufficient</td><td>0 / 3</td><td>Never fakes safe with zero data</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 12. ROADMAP -->
+    <section class="slide" data-notes="Close with transparent ethics disclaimer and practical next steps toward civic-scale deployment.">
+      <div class="eyebrow">Ethics &amp; Future Work</div>
+      <h2>Honest limits, clear civic roadmap</h2>
+      <div class="grid-2" style="margin-top:14px;">
+        <div class="card">
+          <span class="pill" style="background:var(--amber);">Limitations</span>
+          <ul>
+            <li>Fallback CSVs initially — swap in real UCI &amp; Kaggle files anytime</li>
+            <li>Water labels are noisy and omit microbial &amp; heavy-metal hazards</li>
+            <li>Cross-dataset pairing caveat: air &amp; water lack shared timestamps</li>
+            <li>Screening tool only — never replaces certified lab testing</li>
+          </ul>
+        </div>
+        <div class="card alt">
+          <span class="pill">Roadmap</span>
+          <ul>
+            <li>Live OpenAQ API streaming for real-time PM2.5 / NO₂ / O₃</li>
+            <li>Co-located municipal IoT nodes linking ward air &amp; water data</li>
+            <li>GIS heatmaps weighted by vulnerable populations</li>
+            <li>Automated SMS / webhook alerts + drift monitoring</li>
+          </ul>
+        </div>
+      </div>
+      <p style="text-align:center;margin-top:34px;font-family:var(--font-mono);color:var(--emerald);font-size:0.95rem;">
+        Launch:  python dashboard.py  (http://127.0.0.1:8000)   |   streamlit run app.py
+      </p>
+    </section>
+
+  </div>
+
+  <div class="notes-drawer" id="notesDrawer"></div>
+  <div class="controls">
+    <button class="ctrl-btn" id="prevBtn">← Prev</button>
+    <span id="counter">1 / 12</span>
+    <button class="ctrl-btn" id="nextBtn">Next →</button>
+    <button class="ctrl-btn" id="notesBtn">Notes (N)</button>
+    <button class="ctrl-btn" id="fsBtn">Fullscreen (F)</button>
+  </div>
+
+  <script>
+    const slides = [...document.querySelectorAll('.slide')];
+    const bar = document.getElementById('progressBar');
+    const counter = document.getElementById('counter');
+    const notesDrawer = document.getElementById('notesDrawer');
+    let idx = 0;
+
+    function show(n) {
+      idx = Math.max(0, Math.min(slides.length - 1, n));
+      slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+      bar.style.width = `${((idx + 1) / slides.length) * 100}%`;
+      counter.textContent = `${idx + 1} / ${slides.length}`;
+      notesDrawer.textContent = slides[idx].dataset.notes || '';
+    }
+    document.getElementById('prevBtn').onclick = () => show(idx - 1);
+    document.getElementById('nextBtn').onclick = () => show(idx + 1);
+    document.getElementById('notesBtn').onclick = () => notesDrawer.classList.toggle('open');
+    document.getElementById('fsBtn').onclick = () => {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+      else document.exitFullscreen?.();
+    };
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') show(idx + 1);
+      if (e.key === 'ArrowLeft') show(idx - 1);
+      if (e.key.toLowerCase() === 'n') notesDrawer.classList.toggle('open');
+      if (e.key.toLowerCase() === 'f') {
+        if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+        else document.exitFullscreen?.();
+      }
+    });
+    show(0);
+  </script>
+</body>
+</html>

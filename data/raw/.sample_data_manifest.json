@@ -1,0 +1,8 @@
+{
+  "is_synthetic_fallback": true,
+  "generated_at": "2026-12-23T12:55:51",
+  "air_rows": 2400,
+  "water_rows": 3276,
+  "seed": 42,
+  "note": "Synthetic fallback CSVs matching exact UCI Air Quality and Kaggle Water Potability schemas. Drop real CSVs into data/raw/ and re-run train_all.py to switch to real observations."
+}
